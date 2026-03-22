@@ -1,0 +1,33 @@
+ChatCompletion(
+    id='chatcmpl-DM4TfNKiPCyvudCETST9IKWLyV8v8', 
+    choices=[
+        Choice(
+        finish_reason='stop', 
+        index=0, 
+        message=ChatCompletionMessage(
+            content="Hello! I'm just a program, so I don't have feelings, but I'm here and ready to help you. How can I assist you today?", 
+            role='assistant', 
+            function_call=None, 
+            refusal=None, 
+            annotations=[]), 
+            logprobs=None)
+        ], 
+    created=1774152799, 
+    model='gpt-4o-mini-2024-07-18', 
+    object='chat.completion', 
+    usage=CompletionUsage(
+        completion_tokens=29, 
+        prompt_tokens=23, 
+        total_tokens=52, 
+        prompt_tokens_details={
+            'cached_tokens': 0, 
+            'audio_tokens': 0}, 
+        completion_tokens_details={
+            'reasoning_tokens': 0, 
+            'audio_tokens': 0, 
+            'accepted_prediction_tokens': 0, 
+            'rejected_prediction_tokens': 0}
+    ), 
+    service_tier='default', 
+    system_fingerprint='fp_668125ce6a'
+)
