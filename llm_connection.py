@@ -14,6 +14,8 @@ openai_model = os.getenv("openai_model")
 ollama_model = os.getenv("ollama_model")
 client = OpenAI(api_key=api_key)
 
+#variable to hold the response from the llm provider
+message = []
 
 def llm_hub(prompt):
     if provider == "openai":
@@ -21,16 +23,19 @@ def llm_hub(prompt):
     elif provider == "ollama":
         return call_ollama(prompt)
 
-def call_openai(prompt):
+def call_openai(messages):
     response = client.chat.completions.create(
         model=openai_model,
-        messages=[
-            {"role": "user", "content": prompt}
-        ])
+        messages=messages)
     return response.choices[0].message.content
 
-def call_ollama(prompt):
+def call_ollama(messages):
     url = "http://localhost:11434/api/generate"
+    
+    prompt=""
+    for msg in messages:
+        prompt += f"{msg['role']}: {msg['content']}\n"
+        
     data = {
         "model": ollama_model,
         "prompt": prompt,
@@ -39,4 +44,11 @@ def call_ollama(prompt):
     response = requests.post(url, json=data)
     return response.json()["response"]
         
-print(llm_hub( "What is the capital of us?"))
+while True:
+    user_input = input("You: ")
+    if user_input.lower() == "exit":
+        break
+    message.append({"role": "user", "content": user_input})
+    response = llm_hub(message)
+    message.append({"role": "assistant", "content": response})
+    print("AI: ", response)
